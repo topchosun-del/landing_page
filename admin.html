@@ -47,13 +47,13 @@
   <header class="fixed top-0 w-full z-50 pt-safe bg-canvas/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
     <div class="h-16 px-4 md:px-8 max-w-5xl mx-auto flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <a href="index.html" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground hover:text-primary transition-colors">
+        <a href="/" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground hover:text-primary transition-colors">
           <span class="material-symbols-outlined text-[24px]">home</span>
         </a>
         <h1 class="text-base md:text-lg font-bold text-foreground">평강부동산 관리자</h1>
       </div>
       <div class="flex items-center gap-2">
-        <a href="news.html" class="text-xs md:text-sm font-semibold text-body hover:text-foreground px-2 py-1">게시판 보기</a>
+        <a href="/news" class="text-xs md:text-sm font-semibold text-body hover:text-foreground px-2 py-1">게시판 보기</a>
         <div id="header-user" class="hidden items-center gap-2 pl-2 border-l border-border">
           <button id="btn-logout" class="text-xs text-danger font-semibold hover:underline">로그아웃</button>
         </div>
@@ -195,7 +195,7 @@
                 <span class="px-2 py-0.5 rounded bg-surface text-primary font-semibold text-xs whitespace-nowrap">${escapeHtml(post.category || '소식')}</span>
               </td>
               <td class="py-3.5 px-4">
-                <a href="news-detail.html?id=${encodeURIComponent(post.id)}" class="font-semibold text-foreground hover:text-primary transition-colors line-clamp-1">${escapeHtml(post.title)}</a>
+                <a href="/news-detail?id=${encodeURIComponent(post.id)}" class="font-semibold text-foreground hover:text-primary transition-colors line-clamp-1">${escapeHtml(post.title)}</a>
               </td>
               <td class="py-3.5 px-4 text-center text-muted text-xs whitespace-nowrap">${escapeHtml(post.date || '')}</td>
               <td class="py-3.5 px-4 text-center">

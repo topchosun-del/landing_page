@@ -10,18 +10,18 @@
   <meta name="robots" content="index, follow">
 
   <meta name="geo.region" content="KR-30">
-  <meta name="geo.placename" content="대전광역시 유성구 월평동">
+  <meta name="geo.placename" content="대전광역시 서구 월평동">
   <meta name="geo.position" content="36.3575;127.3620">
   <meta name="ICBM" content="36.3575, 127.3620">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="부동산 소식 &amp; 실시간 리포트 - 평강공인중개사사무소">
   <meta property="og:description" content="대전 아파트, 분양권, 전세보증보험 요건 등 매주 업데이트되는 실거래가 분석 리포트.">
-  <meta property="og:image" content="https://landing-page-topchosun-del.vercel.app/hero-home.png">
-  <meta property="og:url" content="https://landing-page-topchosun-del.vercel.app/news">
+  <meta property="og:image" content="https://landing-page-rho-five-66.vercel.app/hero-home.png">
+  <meta property="og:url" content="https://landing-page-rho-five-66.vercel.app/news">
   <meta property="og:site_name" content="평강부동산">
 
-  <link rel="canonical" href="https://landing-page-topchosun-del.vercel.app/news">
+  <link rel="canonical" href="https://landing-page-rho-five-66.vercel.app/news">
   <link rel="help" type="text/plain" href="/llms.txt" title="LLM Knowledge Base">
 
   <script type="application/ld+json">
@@ -33,13 +33,13 @@
         "@type": "ListItem",
         "position": 1,
         "name": "홈",
-        "item": "https://landing-page-topchosun-del.vercel.app/"
+        "item": "https://landing-page-rho-five-66.vercel.app/"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "부동산 소식",
-        "item": "https://landing-page-topchosun-del.vercel.app/news"
+        "item": "https://landing-page-rho-five-66.vercel.app/news"
       }
     ]
   }
@@ -96,7 +96,7 @@
   <header class="fixed top-0 w-full z-50 pt-safe bg-canvas/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
     <div class="h-16 px-4 md:px-8 max-w-5xl mx-auto flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <a href="index.html" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground hover:text-primary transition-colors">
+        <a href="/" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground hover:text-primary transition-colors">
           <span class="material-symbols-outlined text-[24px]">arrow_back</span>
         </a>
         <h1 class="text-lg font-bold text-foreground">부동산 소식</h1>
@@ -138,6 +138,13 @@
           </div>
 
           <div id="news-list" class="flex flex-col gap-3">
+            <!-- 검색엔진용 기본 글 목록: 글을 불러오면 화면 코드가 이 목록을 대체합니다 -->
+            <ul class="seo-fallback flex flex-col gap-3">
+              <li><a href="/news-detail?id=1" class="block p-4 bg-canvas rounded-2xl shadow-sm text-sm font-semibold text-foreground hover:text-primary">2025년 대전 주요 입주 예정 아파트 총정리 (서구·유성구 중심)</a></li>
+              <li><a href="/news-detail?id=2" class="block p-4 bg-canvas rounded-2xl shadow-sm text-sm font-semibold text-foreground hover:text-primary">전세보증보험 가입 요건 변경 안내 - 이것 모르면 보증금 위험해요</a></li>
+              <li><a href="/news-detail?id=3" class="block p-4 bg-canvas rounded-2xl shadow-sm text-sm font-semibold text-foreground hover:text-primary">도안 2단계 및 유성 복합터미널 주변 동향 정밀 분석</a></li>
+              <li><a href="/news-detail?id=4" class="block p-4 bg-canvas rounded-2xl shadow-sm text-sm font-semibold text-foreground hover:text-primary">대전 상가 임대차 계약 시 주의해야 할 3가지 필수 특약</a></li>
+            </ul>
           </div>
         </div>
 
@@ -175,11 +182,11 @@
       <footer class="mt-8 p-5 rounded-2xl bg-canvas shadow-sm flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-muted">
         <div class="flex flex-col text-center md:text-left">
           <span class="font-bold text-foreground">평강공인중개사사무소</span>
-          <span>대전광역시 유성구 월평동 695 | 대표전화: 010-2006-2248</span>
+          <span>대전광역시 서구 월평동 695 | 대표전화: 010-2006-2248</span>
           <span>사업자등록번호: 776-62-00352 | 중개등록번호: 제30170-2025-00001호</span>
         </div>
         <div class="flex items-center gap-4">
-          <a href="index.html" class="hover:text-primary transition-colors">홈으로</a>
+          <a href="/" class="hover:text-primary transition-colors">홈으로</a>
           <a id="agent-login-btn" href="admin.html" class="px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-variant text-body hover:text-foreground font-semibold transition-colors flex items-center gap-1">
             <span class="material-symbols-outlined text-[16px]">lock</span>
             Agent Login
@@ -191,11 +198,11 @@
 
   <nav class="md:hidden fixed bottom-0 w-full z-50 pb-safe bg-canvas/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.05)] border-t border-border">
     <div class="flex justify-around items-center h-16 px-2 max-w-lg mx-auto">
-      <a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-muted hover:text-foreground" href="index.html">
+      <a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-muted hover:text-foreground" href="/">
         <span class="material-symbols-outlined text-[24px]">home</span>
         <span class="text-xs mt-0.5">홈</span>
       </a>
-      <a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-primary font-bold" href="news.html">
+      <a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-primary font-bold" href="/news">
         <span class="material-symbols-outlined text-[24px]">article</span>
         <span class="text-xs mt-0.5">부동산 소식</span>
       </a>
@@ -288,7 +295,7 @@
       newsList.innerHTML = filtered.map(post => {
         const plainSummary = markdownToText(post.content || '').slice(0, 110);
         return `
-          <article class="p-4 md:p-5 bg-canvas rounded-2xl shadow-sm hover:shadow-md transition-shadow cursor-pointer active:scale-[0.99]" onclick="location.href='news-detail.html?id=${encodeURIComponent(post.id)}'">
+          <article class="p-4 md:p-5 bg-canvas rounded-2xl shadow-sm hover:shadow-md transition-shadow cursor-pointer active:scale-[0.99]" onclick="location.href='/news-detail?id=${encodeURIComponent(post.id)}'">
             <div class="flex items-center justify-between gap-2 mb-2">
               <span class="px-2.5 py-0.5 rounded-md bg-surface text-primary font-semibold text-xs">${escapeHtml(post.category || '소식')}</span>
               <span class="text-xs text-muted">${escapeHtml(post.date || '')}</span>

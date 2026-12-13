@@ -9,14 +9,14 @@
   <meta name="robots" content="index, follow">
 
   <meta name="geo.region" content="KR-30">
-  <meta name="geo.placename" content="대전광역시 유성구 월평동">
+  <meta name="geo.placename" content="대전광역시 서구 월평동">
   <meta name="geo.position" content="36.3575;127.3620">
   <meta name="ICBM" content="36.3575, 127.3620">
 
   <meta property="og:type" content="article">
   <meta property="og:title" content="부동산 상세 리포트 - 평강공인중개사사무소">
   <meta property="og:description" content="대전 지역 공인중개사의 실거래 기반 부동산 분석 리포트.">
-  <meta property="og:image" content="https://landing-page-topchosun-del.vercel.app/hero-home.png">
+  <meta property="og:image" content="https://landing-page-rho-five-66.vercel.app/hero-home.png">
   <meta property="og:site_name" content="평강부동산">
 
   <link rel="help" type="text/plain" href="/llms.txt" title="LLM Knowledge Base">
@@ -72,7 +72,7 @@
   <header class="fixed top-0 w-full z-50 pt-safe bg-canvas/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
     <div class="h-16 px-4 md:px-8 max-w-4xl mx-auto flex items-center justify-between">
       <div class="flex items-center gap-3">
-        <a href="news.html" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground hover:text-primary transition-colors">
+        <a href="/news" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-foreground hover:text-primary transition-colors">
           <span class="material-symbols-outlined text-[24px]">arrow_back</span>
         </a>
         <span class="text-sm md:text-base font-bold text-foreground">부동산 리포트</span>
@@ -143,7 +143,7 @@
         </div>
 
         <div class="mt-6 pt-5 border-t border-border flex items-center justify-between">
-          <a href="news.html" class="px-4 py-2 rounded-xl bg-surface hover:bg-surface-bright text-xs font-semibold text-foreground flex items-center gap-1 transition-colors">
+          <a href="/news" class="px-4 py-2 rounded-xl bg-surface hover:bg-surface-bright text-xs font-semibold text-foreground flex items-center gap-1 transition-colors">
             <span class="material-symbols-outlined text-[16px]">arrow_back</span>
             목록으로 돌아가기
           </a>
@@ -154,11 +154,11 @@
 
   <nav class="md:hidden fixed bottom-0 w-full z-50 pb-safe bg-canvas/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.05)] border-t border-border">
     <div class="flex justify-around items-center h-16 px-2 max-w-lg mx-auto">
-      <a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-muted hover:text-foreground" href="index.html">
+      <a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-muted hover:text-foreground" href="/">
         <span class="material-symbols-outlined text-[24px]">home</span>
         <span class="text-xs mt-0.5">홈</span>
       </a>
-      <a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-primary font-bold" href="news.html">
+      <a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-primary font-bold" href="/news">
         <span class="material-symbols-outlined text-[24px]">article</span>
         <span class="text-xs mt-0.5">부동산 소식</span>
       </a>
@@ -175,6 +175,45 @@
 
   <script src="db.js"></script>
   <script>
+    const SITE_URL = 'https://landing-page-rho-five-66.vercel.app';
+
+    function setMeta(attr, key, value) {
+      let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attr, key);
+        document.head.appendChild(el);
+      }
+      el.setAttribute('content', value);
+    }
+
+    // 없는 글·잘못된 번호는 검색엔진이 색인하지 않도록 표시 (Soft 404 방지)
+    function markNotFound() {
+      setMeta('name', 'robots', 'noindex, follow');
+      document.title = '게시글을 찾을 수 없습니다 - 평강공인중개사사무소';
+    }
+
+    // 글마다 고유한 제목·설명·canonical 지정
+    function applyPostSeo(post) {
+      const pageTitle = `${post.title} - 평강공인중개사사무소`;
+      const url = `${SITE_URL}/news-detail?id=${encodeURIComponent(post.id)}`;
+      const summary = (typeof markdownToText === 'function' ? markdownToText(post.content || '') : '').replace(/\s+/g, ' ').trim().slice(0, 150);
+      document.title = pageTitle;
+      setMeta('property', 'og:title', pageTitle);
+      setMeta('property', 'og:url', url);
+      if (summary) {
+        setMeta('name', 'description', summary);
+        setMeta('property', 'og:description', summary);
+      }
+      let canon = document.head.querySelector('link[rel="canonical"]');
+      if (!canon) {
+        canon = document.createElement('link');
+        canon.rel = 'canonical';
+        document.head.appendChild(canon);
+      }
+      canon.href = url;
+    }
+
     async function initDetail() {
       const urlParams = new URLSearchParams(window.location.search);
       const id = urlParams.get('id');
@@ -183,6 +222,7 @@
 
       if (!id) {
         loadingEl.textContent = '게시글 ID가 유효하지 않습니다.';
+        markNotFound();
         return;
       }
 
@@ -190,10 +230,11 @@
         const post = await getPost(id);
         if (!post) {
           loadingEl.textContent = '존재하지 않거나 삭제된 게시글입니다.';
+          markNotFound();
           return;
         }
 
-        document.title = `${post.title} - 평강부동산`;
+        applyPostSeo(post);
         document.getElementById('post-category').textContent = post.category || '소식';
         document.getElementById('post-date').textContent = post.date || '';
         document.getElementById('post-title').textContent = post.title || '제목 없음';
@@ -215,7 +256,7 @@
               try {
                 await deletePost(post.id);
                 alert('게시글이 삭제되었습니다.');
-                window.location.href = 'news.html';
+                window.location.href = '/news';
               } catch(e) {
                 alert('삭제 중 오류가 발생했습니다: ' + e.message);
               }

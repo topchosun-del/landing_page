@@ -169,7 +169,7 @@
         statusMsg.className = 'p-3 rounded-xl text-xs font-medium bg-surface-alt text-primary';
         statusMsg.textContent = '✓ 게시글이 성공적으로 저장되었습니다!';
         setTimeout(() => {
-          location.href = editId ? `news-detail.html?id=${encodeURIComponent(editId)}` : 'admin.html';
+          location.href = editId ? `/news-detail?id=${encodeURIComponent(editId)}` : 'admin.html';
         }, 600);
       } catch(e) {
         statusMsg.className = 'p-3 rounded-xl text-xs font-medium bg-red-100 text-danger';

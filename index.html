@@ -15,7 +15,7 @@
 
   <!-- Local Geographic SEO (GEO) Tags -->
   <meta name="geo.region" content="KR-30">
-  <meta name="geo.placename" content="대전광역시 유성구 월평동">
+  <meta name="geo.placename" content="대전광역시 서구 월평동">
   <meta name="geo.position" content="36.3575;127.3620">
   <meta name="ICBM" content="36.3575, 127.3620">
 
@@ -23,8 +23,8 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="평강공인중개사사무소 - 대전 아파트·신혼집·분양권 안심중개">
   <meta property="og:description" content="행복한 내 집 마련, 대전 전지역 12년 책임중개. 3단계 정밀 권리분석과 2억원 보증보험 가입으로 안전한 거래를 보장합니다.">
-  <meta property="og:image" content="https://landing-page-topchosun-del.vercel.app/hero-home.png">
-  <meta property="og:url" content="https://landing-page-topchosun-del.vercel.app/">
+  <meta property="og:image" content="https://landing-page-rho-five-66.vercel.app/hero-home.png">
+  <meta property="og:url" content="https://landing-page-rho-five-66.vercel.app/">
   <meta property="og:site_name" content="평강부동산">
   <meta property="og:locale" content="ko_KR">
 
@@ -32,10 +32,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="평강공인중개사사무소 - 대전 아파트·신혼집 안심중개">
   <meta name="twitter:description" content="대전 전지역 12년 책임중개. 3단계 권리분석과 2억원 보증보험 가입.">
-  <meta name="twitter:image" content="https://landing-page-topchosun-del.vercel.app/hero-home.png">
+  <meta name="twitter:image" content="https://landing-page-rho-five-66.vercel.app/hero-home.png">
 
   <!-- Canonical & AI Agent / LLM Discovery -->
-  <link rel="canonical" href="https://landing-page-topchosun-del.vercel.app/">
+  <link rel="canonical" href="https://landing-page-rho-five-66.vercel.app/">
   <link rel="help" type="text/plain" href="/llms.txt" title="LLM Knowledge Base">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0059b9">
@@ -47,14 +47,14 @@
     "@type": "RealEstateAgent",
     "name": "평강공인중개사사무소",
     "alternateName": "평강부동산",
-    "image": "https://landing-page-topchosun-del.vercel.app/agent.jpg",
-    "url": "https://landing-page-topchosun-del.vercel.app/",
+    "image": "https://landing-page-rho-five-66.vercel.app/agent.jpg",
+    "url": "https://landing-page-rho-five-66.vercel.app/",
     "telephone": "010-2006-2248",
     "priceRange": "$$",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "월평동 695",
-      "addressLocality": "유성구",
+      "addressLocality": "서구",
       "addressRegion": "대전광역시",
       "addressCountry": "KR"
     },
@@ -137,12 +137,12 @@
 <body class="bg-surface font-sans text-body flex flex-col min-h-screen">
   <header class="fixed top-0 w-full z-50 pt-safe bg-canvas/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
     <div class="h-16 px-4 md:px-8 max-w-5xl mx-auto flex items-center justify-between">
-      <a href="index.html" class="flex items-center gap-2">
+      <a href="/" class="flex items-center gap-2">
         <span class="w-8 h-8 rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold text-sm">대</span>
         <span class="text-foreground font-bold text-lg">평강부동산</span>
       </a>
       <div class="flex items-center gap-2">
-        <a href="news.html" class="hidden sm:inline-flex px-3 py-1.5 rounded-lg font-semibold text-sm text-body hover:text-foreground transition-colors">부동산 소식</a>
+        <a href="/news" class="hidden sm:inline-flex px-3 py-1.5 rounded-lg font-semibold text-sm text-body hover:text-foreground transition-colors">부동산 소식</a>
         <a href="tel:010-2006-2248" aria-label="전화 문의" class="min-w-[44px] min-h-[44px] flex items-center justify-center text-on-surface-variant hover:text-foreground transition-colors">
           <span class="material-symbols-outlined text-[24px]">call</span>
         </a>
@@ -183,7 +183,7 @@
                 <span class="material-symbols-outlined text-[20px]">call</span>
                 <span>전화로 문의하기</span>
               </a>
-              <a href="news.html" class="h-12 px-6 rounded-xl bg-canvas/95 hover:bg-canvas active:scale-[0.98] text-foreground font-bold text-sm flex items-center justify-center shadow-md border border-border/80 backdrop-blur-sm transition-all">
+              <a href="/news" class="h-12 px-6 rounded-xl bg-canvas/95 hover:bg-canvas active:scale-[0.98] text-foreground font-bold text-sm flex items-center justify-center shadow-md border border-border/80 backdrop-blur-sm transition-all">
                 <span>매물 소식 보기</span>
               </a>
             </div>
@@ -194,16 +194,16 @@
         <div class="px-5 sm:px-8 md:px-10 pb-5 pt-1 bg-canvas border-t border-border/30">
           <div class="relative flex items-center">
             <span class="material-symbols-outlined absolute left-3.5 text-outline text-[20px]">search</span>
-            <input id="newsSearchInput" class="w-full h-12 pl-10 pr-4 bg-surface rounded-xl text-sm text-foreground placeholder:text-muted focus:outline-none focus:bg-canvas focus:ring-1 focus:ring-primary transition-all" placeholder="지역명, 둔산동, 도안동, 재건축, 세무 검색" type="text" onkeydown="if(event.key==='Enter'){location.href='news.html?q='+encodeURIComponent(this.value)}">
+            <input id="newsSearchInput" class="w-full h-12 pl-10 pr-4 bg-surface rounded-xl text-sm text-foreground placeholder:text-muted focus:outline-none focus:bg-canvas focus:ring-1 focus:ring-primary transition-all" placeholder="지역명, 둔산동, 도안동, 재건축, 세무 검색" type="text" onkeydown="if(event.key==='Enter'){location.href='/news?q='+encodeURIComponent(this.value)}">
           </div>
 
           <div class="flex gap-2 overflow-x-auto pt-3.5 pb-1 no-scrollbar">
-            <a href="news.html" class="flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-foreground text-canvas transition-all">전체</a>
-            <a href="news.html?cat=LH" class="flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface text-body hover:text-foreground transition-all">LH</a>
-            <a href="news.html?cat=분양·청약" class="flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface text-body hover:text-foreground transition-all">분양·청약</a>
-            <a href="news.html?cat=원투쓰리룸" class="flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface text-body hover:text-foreground transition-all">원투쓰리룸</a>
-            <a href="news.html?cat=재건축·개발" class="flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface text-body hover:text-foreground transition-all">재건축·개발</a>
-            <a href="news.html?cat=안심상식" class="flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface text-body hover:text-foreground transition-all">안심상식</a>
+            <a href="/news" class="flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-foreground text-canvas transition-all">전체</a>
+            <a href="/news?cat=LH" class="flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface text-body hover:text-foreground transition-all">LH</a>
+            <a href="/news?cat=분양·청약" class="flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface text-body hover:text-foreground transition-all">분양·청약</a>
+            <a href="/news?cat=원투쓰리룸" class="flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface text-body hover:text-foreground transition-all">원투쓰리룸</a>
+            <a href="/news?cat=재건축·개발" class="flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface text-body hover:text-foreground transition-all">재건축·개발</a>
+            <a href="/news?cat=안심상식" class="flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-surface text-body hover:text-foreground transition-all">안심상식</a>
           </div>
         </div>
       </section>
@@ -215,14 +215,14 @@
               <span class="material-symbols-outlined text-primary text-[22px]">feed</span>
               <h2 class="text-lg font-bold text-foreground">최신 부동산 소식</h2>
             </div>
-            <a href="news.html" class="text-xs text-primary font-semibold hover:underline flex items-center gap-0.5">
+            <a href="/news" class="text-xs text-primary font-semibold hover:underline flex items-center gap-0.5">
               전체보기 <span class="material-symbols-outlined text-[16px]">chevron_right</span>
             </a>
           </div>
           <div id="preview-list" class="flex flex-col divide-y divide-border">
           </div>
           <div class="pt-2">
-            <a href="news.html" class="w-full h-11 rounded-xl bg-surface hover:bg-surface-bright active:bg-surface-container flex items-center justify-center text-sm font-semibold text-foreground transition-colors">
+            <a href="/news" class="w-full h-11 rounded-xl bg-surface hover:bg-surface-bright active:bg-surface-container flex items-center justify-center text-sm font-semibold text-foreground transition-colors">
               전체 게시글 보기 →
             </a>
           </div>
@@ -369,11 +369,11 @@
         <footer class="p-5 rounded-2xl bg-canvas shadow-sm flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-muted">
           <div class="flex flex-col text-center md:text-left">
             <span class="font-bold text-foreground">평강공인중개사사무소</span>
-            <span>대전광역시 유성구 월평동 695 | 대표전화: 010-2006-2248</span>
+            <span>대전광역시 서구 월평동 695 | 대표전화: 010-2006-2248</span>
             <span>사업자등록번호: 776-62-00352 | 중개등록번호: 제30170-2025-00001호</span>
           </div>
           <div class="flex items-center gap-4">
-            <a href="news.html" class="hover:text-primary transition-colors">부동산 소식</a>
+            <a href="/news" class="hover:text-primary transition-colors">부동산 소식</a>
             <a id="agent-login-btn" href="admin.html" class="px-3 py-1.5 rounded-lg bg-surface hover:bg-surface-variant text-body hover:text-foreground font-semibold transition-colors flex items-center gap-1">
               <span class="material-symbols-outlined text-[16px]">lock</span>
               Agent Login
@@ -386,11 +386,11 @@
 
   <nav class="md:hidden fixed bottom-0 w-full z-50 pb-safe bg-canvas/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.05)] border-t border-border">
     <div class="flex justify-around items-center h-16 px-2 max-w-lg mx-auto">
-      <a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-primary font-bold" href="index.html">
+      <a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-primary font-bold" href="/">
         <span class="material-symbols-outlined text-[24px]">home</span>
         <span class="text-xs mt-0.5">홈</span>
       </a>
-      <a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-muted hover:text-foreground" href="news.html">
+      <a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] text-muted hover:text-foreground" href="/news">
         <span class="material-symbols-outlined text-[24px]">article</span>
         <span class="text-xs mt-0.5">부동산 소식</span>
       </a>
@@ -423,7 +423,7 @@
         listEl.innerHTML = top3.map(post => {
           const plainSummary = markdownToText(post.content || '').slice(0, 60);
           return `
-            <a href="news-detail.html?id=${encodeURIComponent(post.id)}" class="py-3.5 hover:bg-surface-bright active:bg-surface transition-colors flex items-start justify-between gap-3 group">
+            <a href="/news-detail?id=${encodeURIComponent(post.id)}" class="py-3.5 hover:bg-surface-bright active:bg-surface transition-colors flex items-start justify-between gap-3 group">
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-2 mb-1">
                   <span class="px-2 py-0.5 rounded bg-surface text-primary text-xs font-semibold">${escapeHtml(post.category || '소식')}</span>
