@@ -1,20 +1,39 @@
 let _config = null;
 
+// 공개 설정만 읽습니다. 비밀번호·토큰은 서버(api/admin.js)에만 있습니다.
 async function loadConfig() {
   if (_config) return _config;
-  let api = {}, file = {};
-  try { const r = await fetch('/api/config'); if (r.ok) api = await r.json(); } catch(e) {}
+  let file = {};
   try { const r = await fetch('config/git_config.json'); if (r.ok) file = await r.json(); } catch(e) {}
-  const apiTok = String(api.github_token || '').trim();
-  const fileTok = String(file.github_token || '').trim();
   _config = {
-    github_token: (apiTok && apiTok !== 'YOUR_GITHUB_TOKEN') ? apiTok : fileTok,
-    github_owner: file.github_owner || '',
-    github_repo: file.github_repo || '',
-    data_file_path: file.data_file_path || 'data/posts.json',
-    admin_password: api.admin_password || file.admin_password || 'admin1234'
+    data_file_path: file.data_file_path || 'data/posts.json'
   };
   return _config;
+}
+
+async function adminRequest(body) {
+  const res = await fetch('/api/admin', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  let data = {};
+  try { data = await res.json(); } catch(e) {}
+  return { ok: res.ok, status: res.status, data };
+}
+
+async function adminLogin(password) {
+  const r = await adminRequest({ action: 'login', password });
+  if (r.ok) {
+    sessionStorage.setItem('isAdmin', 'true');
+    sessionStorage.setItem('adminPass', password);
+  }
+  return r;
+}
+
+function adminLogout() {
+  sessionStorage.removeItem('isAdmin');
+  sessionStorage.removeItem('adminPass');
 }
 
 function isAdmin() {
@@ -170,25 +189,7 @@ async function getPosts() {
 
   try {
     const config = await loadConfig();
-    let dataUrl = config.data_file_path || 'data/posts.json';
-    
-    if (config.github_token && config.github_owner && config.github_repo) {
-      const cleanTok = String(config.github_token).trim().replace(/\s+/g, '');
-      const apiUrl = `https://api.github.com/repos/${config.github_owner}/${config.github_repo}/contents/${dataUrl}?ref=main&t=${Date.now()}`;
-      const res = await fetch(apiUrl, {
-        headers: {
-          'Accept': 'application/vnd.github.v3+json',
-          'Authorization': 'token ' + cleanTok
-        }
-      });
-      if (res.ok) {
-        const ghData = await res.json();
-        const decoded = decodeURIComponent(escape(atob(ghData.content.replace(/\s+/g, ''))));
-        posts = JSON.parse(decoded);
-        localStorage.setItem('cached_posts', JSON.stringify(posts));
-        return sortPosts(posts);
-      }
-    }
+    const dataUrl = config.data_file_path || 'data/posts.json';
 
     const localRes = await fetch(dataUrl + '?t=' + Date.now());
     if (localRes.ok) {
@@ -213,57 +214,20 @@ async function getPost(id) {
 }
 
 async function savePostsToGitHub(posts) {
-  const config = await loadConfig();
-  const cleanTok = String(config.github_token).trim().replace(/\s+/g, '');
-  
   localStorage.setItem('cached_posts', JSON.stringify(posts));
 
-  if (!cleanTok || !config.github_owner || !config.github_repo) {
+  const password = sessionStorage.getItem('adminPass') || '';
+  const r = await adminRequest({ action: 'save', password, posts });
+  if (r.status === 401) {
+    adminLogout();
+    throw new Error('관리자 로그인이 만료되었습니다. 다시 로그인해 주세요.');
+  }
+  if (!r.ok) {
+    throw new Error(r.data.error || `저장 실패 (${r.status})`);
+  }
+  if (r.data.localOnly) {
     return { success: true, localOnly: true, message: '로컬 스토리지에만 저장되었습니다 (GitHub 연동 미완료).' };
   }
-
-  const path = config.data_file_path || 'data/posts.json';
-  const apiUrl = `https://api.github.com/repos/${config.github_owner}/${config.github_repo}/contents/${path}`;
-
-  let sha = null;
-  try {
-    const getRes = await fetch(apiUrl, {
-      headers: {
-        'Accept': 'application/vnd.github.v3+json',
-        'Authorization': 'token ' + cleanTok
-      }
-    });
-    if (getRes.ok) {
-      const fileData = await getRes.json();
-      sha = fileData.sha;
-    }
-  } catch(e) {}
-
-  const jsonStr = JSON.stringify(posts, null, 2);
-  const encodedContent = btoa(unescape(encodeURIComponent(jsonStr)));
-
-  const putBody = {
-    message: 'Update posts data via Admin UI',
-    content: encodedContent,
-    branch: 'main'
-  };
-  if (sha) putBody.sha = sha;
-
-  const putRes = await fetch(apiUrl, {
-    method: 'PUT',
-    headers: {
-      'Accept': 'application/vnd.github.v3+json',
-      'Authorization': 'token ' + cleanTok,
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify(putBody)
-  });
-
-  if (!putRes.ok) {
-    const errText = await putRes.text();
-    throw new Error(`저장 실패 (${putRes.status}): ${errText}`);
-  }
-
   return { success: true };
 }
 
@@ -303,6 +267,8 @@ async function deletePost(id) {
 }
 
 window.loadConfig = loadConfig;
+window.adminLogin = adminLogin;
+window.adminLogout = adminLogout;
 window.isAdmin = isAdmin;
 window.requireAdmin = requireAdmin;
 window.renderMarkdown = renderMarkdown;
